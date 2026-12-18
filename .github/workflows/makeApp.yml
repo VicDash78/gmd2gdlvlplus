@@ -20,7 +20,7 @@ jobs:
       - name: Build GUI Executable
         uses: sayyid5416/pyinstaller@v1
         with:
-          python_ver: '3.12.3'
+          python_ver: '3.12'
           spec: 'gmd2gdlvl+gui.py'
           upload_exe_with_name: 'gmd2gdlvl+gui'
           options: --onefile, --name "gmd2gdlvl+gui", --windowed
@@ -28,7 +28,7 @@ jobs:
       - name: Build CLI Executable
         uses: sayyid5416/pyinstaller@v1
         with:
-          python_ver: '3.12.3'
+          python_ver: '3.12'
           spec: 'gmd2gdlvl+cli.py'
           upload_exe_with_name: 'gmd2gdlvl+cli'
           options: --onefile, --name "gmd2gdlvl+cli", --console
