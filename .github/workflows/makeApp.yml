@@ -9,20 +9,56 @@ permissions:
 
 jobs:
   sync:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+        - name: Windows x64
+          os: windows-latest
+          python_arch: x64
+          append: windows-x64
+
+        - name: Windows x86
+          os: windows-latest
+          python_arch: x86
+          append: windows-x86
+
+        - name: Windows ARM64
+          os: windows-latest
+          python_arch: ARM64
+          append: windows-arm64
+
+        - name: macOS x64
+          os: macos-latest
+          python_arch: x64
+          append: macOS-x64
+
+        - name: macOS ARM64
+          os: macos-latest
+          python_arch: ARM64
+          append: macOS-arm64
+
+        - name: Linux
+          os: ubuntu-22.04
+          python_arch: x64
+          append: linux-x64
+
+        - name: Linux ARM64
+          os: ubuntu-22.04
+          python_arch: ARM64
+          append: linux-arm64
+
+    name: ${{ matrix.config.name }}
+    runs-on: ${{ matrix.config.os }}
 
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
       - name: Build GUI Executable
         uses: sayyid5416/pyinstaller@v1
         with:
           python_ver: '3.12'
+          python_arch: ${{ matrix.config.python_arch }}
           spec: 'gmd2gdlvl+gui.py'
-          upload_exe_with_name: 'gmd2gdlvl+gui'
+          upload_exe_with_name: 'gmd2gdlvl+gui-${{ matrix.config.append }}'
           options: --onefile, --name "gmd2gdlvl+gui", --windowed
 
       - name: Build CLI Executable
@@ -30,5 +66,6 @@ jobs:
         with:
           python_ver: '3.12'
           spec: 'gmd2gdlvl+cli.py'
-          upload_exe_with_name: 'gmd2gdlvl+cli'
+          python_arch: ${{ matrix.config.python_arch }}
+          upload_exe_with_name: 'gmd2gdlvl+cli-${{ matrix.config.append }}'
           options: --onefile, --name "gmd2gdlvl+cli", --console
